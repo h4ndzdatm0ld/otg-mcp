@@ -19,15 +19,15 @@ ENV UV_COMPILE_BYTECODE=1 \
     PATH="/app/.venv/bin:$PATH"
 
 # Dependencies first, without the project itself, so editing source does not
-# invalidate the dependency layer. --frozen fails if uv.lock disagrees with
+# invalidate the dependency layer. --locked fails if uv.lock disagrees with
 # pyproject.toml, which is exactly the drift this image used to hide.
 COPY pyproject.toml uv.lock README.md ./
-RUN uv sync --frozen --no-install-project --no-dev
+RUN uv sync --locked --no-install-project --no-dev
 
 COPY . .
 
 # The project itself, still from the lockfile.
-RUN uv sync --frozen --no-dev
+RUN uv sync --locked --no-dev
 
 EXPOSE 3000
 
