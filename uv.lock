@@ -1229,7 +1229,7 @@ requires-dist = [
     { name = "aiohttp", specifier = ">=3.9.0" },
     { name = "black", marker = "extra == 'dev'", specifier = ">=25.1.0" },
     { name = "fastmcp", specifier = ">=2.2.5,<4" },
-    { name = "grpcio", specifier = ">=1.80.1" },
+    { name = "grpcio", specifier = "!=1.80.0" },
     { name = "httpx", specifier = ">=0.24.1" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.0.0" },
     { name = "openapi-python-client", marker = "extra == 'dev'", specifier = ">=0.14.0" },
